@@ -1,0 +1,124 @@
+:root {
+    --primary: #2e7d32;
+    --primary-hover: #1b5e20;
+    --bg-gradient: linear-gradient(135deg, #a5d6a7 0%, #e8f5e9 100%);
+    --glass: rgba(255, 255, 255, 0.9);
+    --text-main: #333;
+    --text-muted: #666;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 450px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+h1 { 
+    color: var(--primary); 
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem; 
+}
+
+p { 
+    color: var(--text-muted); 
+    margin-bottom: 2rem; 
+}
+
+/* Upload Area */
+.upload-section {
+    display: block;
+    border: 2px dashed #999;
+    padding: 2.5rem 1rem;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+    position: relative;
+    background: rgba(255,255,255,0.5);
+}
+
+.upload-section:hover { 
+    border-color: var(--primary); 
+    background: #f1f8e9; 
+}
+
+#preview {
+    max-width: 100%;
+    max-height: 200px;
+    border-radius: 10px;
+    margin: 0 auto;
+    display: none;
+}
+
+/* Buttons */
+.btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.9rem 2rem;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.btn:hover { 
+    background: var(--primary-hover);
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3); 
+}
+
+/* Results Section */
+.result-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 15px;
+    text-align: left;
+    border-left: 5px solid var(--primary);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.result-box small {
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    font-weight: bold;
+}
+
+.confidence-bar {
+    height: 8px;
+    background: #eee;
+    border-radius: 4px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    background: var(--primary);
+    transition: width 1s ease-in-out;
+}

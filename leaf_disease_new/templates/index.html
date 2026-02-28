@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaf AI | Disease Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2e7d32;
+            --bg: #e8f5e9;
+            --glass: rgba(255, 255, 255, 0.9);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #a5d6a7 0%, var(--bg) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        h1 { color: var(--primary); margin-bottom: 0.5rem; }
+        p { color: #666; margin-bottom: 2rem; }
+
+        .upload-section {
+            border: 2px dashed #ccc;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: 0.3s;
+            cursor: pointer;
+            margin-bottom: 1.5rem;
+        }
+
+        .upload-section:hover { border-color: var(--primary); background: #f1f8e9; }
+
+        input[type="file"] { display: none; }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(46, 125, 50, 0.3); }
+
+        #preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .result-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #fff;
+            border-radius: 15px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: 1s ease-out;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🌿 LeafScan AI</h1>
+    <p>Upload a leaf photo for instant diagnosis</p>
+
+    <form method="POST" enctype="multipart/form-data" id="uploadForm">
+        <label class="upload-section" for="imageInput">
+            <span id="labelTxt">Click to upload image</span>
+            <img id="preview" src="#" alt="Preview">
+            <input type="file" name="image" id="imageInput" accept="image/*" required>
+        </label>
+        
+        <button type="submit" class="btn">Analyze Leaf</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result-box">
+        <small>DIAGNOSIS</small>
+        <h2 style="margin:5px 0;">{{ prediction }}</h2>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span>Confidence</span>
+            <strong>{{ "%.1f"|format(confidence) }}%</strong>
+        </div>
+        <div class="confidence-bar">
+            <div class="confidence-fill" style="width: {{confidence}}%"></div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const input = document.getElementById('imageInput');
+    const preview = document.getElementById('preview');
+    const labelTxt = document.getElementById('labelTxt');
+
+    input.onchange = evt => {
+        const [file] = input.files;
+        if (file) {
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+            labelTxt.style.display = 'none';
+        }
+    }
+</script>
+
+</body>
+</html>
